@@ -78,7 +78,7 @@ void handleReadEvent(int sockfd)
         } else if (bytes_read == 0) {
             // EOF
             printf("EOF, client fd %d disconnected\n", sockfd);
-            close(sockfd);
+            close(sockfd); // 关闭socket会自动将文件描述符从epoll树上移除
             break;
         }
     }
